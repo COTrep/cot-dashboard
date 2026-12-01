@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import ReactECharts from "echarts-for-react";
 import type { CotRow } from "../../lib/types";
-import { CHART_TOOLTIP_STYLE, CHART_AXIS_LABEL } from "../../lib/chartTheme";
+import { CHART_COLORS, CHART_TOOLTIP_STYLE, CHART_AXIS_LABEL } from "../../lib/chartTheme";
 
 const fmt = (v: number) => {
   const a = Math.abs(v), s = v < 0 ? "-" : "";
@@ -18,10 +18,10 @@ function formatDate(raw: string): string {
 }
 
 const COLORS = {
-  commercial:    "#2563eb",
-  nonCommercial: "#22c55e",
-  nonReportable: "#ef4444",
-  zero:          "#2a2e39",
+  commercial:    CHART_COLORS.commercial,
+  nonCommercial: CHART_COLORS.mMoney.net,
+  nonReportable: CHART_COLORS.nonRept.net,
+  zero:          CHART_COLORS.zero,
 };
 
 /**

@@ -1,11 +1,14 @@
 export const CHART_COLORS = {
-  prodMerc:  { long: "#38bdf8", short: "#38bdf880", net: "#38bdf8" },
-  swap:      { long: "#a855f7", short: "#a855f780", net: "#a855f7" },
-  mMoney:    { long: "#22c55e", short: "#22c55e80", net: "#22c55e" },
-  otherRept: { long: "#eab308", short: "#eab30880", net: "#eab308" },
-  nonRept:   { long: "#ef4444", short: "#ef444480", net: "#ef4444" },
-  oi:        "#38bdf8",
-  zero:      "#2a2e39",
+  prodMerc:       { long: "#38bdf8", short: "#38bdf880", net: "#38bdf8" },
+  swap:           { long: "#a855f7", short: "#a855f780", net: "#a855f7" },
+  mMoney:         { long: "#22c55e", short: "#22c55e80", net: "#22c55e" },
+  otherRept:      { long: "#eab308", short: "#eab30880", net: "#eab308" },
+  nonRept:        { long: "#ef4444", short: "#ef444480", net: "#ef4444" },
+  // Classic/Legacy aggregate categories
+  commercial:     "#2563eb",   // Combined Prod/Merc + Swap aggregate
+  nonCommercials: "#f97316",   // Combined MM + OtherRept aggregate
+  oi:             "#38bdf8",
+  zero:           "#2a2e39",
 } as const;
 
 export const CHART_TOOLTIP_STYLE = {
