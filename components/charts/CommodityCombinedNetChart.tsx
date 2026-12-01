@@ -9,7 +9,12 @@ const fmt = (v: number) => {
   return a >= 1e6 ? `${s}${(a / 1e6).toFixed(1)}M` : a >= 1e3 ? `${s}${(a / 1e3).toFixed(0)}K` : String(v);
 };
 
-/** 5 net lines: Producer/Merchant, Swap Dealers, Managed Money, Other Reportables, Non-Reportable. */
+const AGG_COLORS = {
+  nonCommercials: "#16a34a",
+  commercials:    "#1d4ed8",
+};
+
+/** 7 net lines: 5 individual actors + 2 CFTC classic aggregates (Non-Commercials, Commercials). */
 export default function CommodityCombinedNetChart({ data, start }: { data: CotRow[]; start?: number }) {
   const option = useMemo(() => {
     const dates        = data.map((r) => formatDate(r.as_of_date_in_form_yyyymmdd));
@@ -26,12 +31,33 @@ export default function CommodityCombinedNetChart({ data, start }: { data: CotRo
         ? r.nonrept_positions_long_all - r.nonrept_positions_short_all
         : null
     );
+
+    // CFTC classic aggregates
+    // Non-Commercials (classic) = Managed Money + Other Reportables (disaggregated)
+    // null pre-2017 when Other Reportables data is absent
+    const nonCommercialsNet = data.map((r) => {
+      const mm = r.m_money_positions_long_all - r.m_money_positions_short_all;
+      const or = r.other_rept_positions_long_all != null && r.other_rept_positions_short_all != null
+        ? r.other_rept_positions_long_all - r.other_rept_positions_short_all
+        : null;
+      return or != null ? mm + or : null;
+    });
+    // Commercials (classic) = Producer/Merchant + Swap Dealers (disaggregated)
+    const commercialsNet = data.map((r) =>
+      (r.prod_merc_positions_long_all - r.prod_merc_positions_short_all) +
+      (r.swap_positions_long_all       - r.swap_positions_short_all)
+    );
+
     const dzStart = start ?? (data.length > 0 ? Math.max(0, Math.round((1 - Math.min(156, data.length) / data.length) * 100)) : 0);
 
     return {
       backgroundColor: "transparent",
       legend: {
-        data: ["Producer/Merchant Net", "Swap Dealers Net", "Managed Money Net", "Other Reportables Net", "Non-Reportable Net"],
+        data: [
+          "Non-Commercials Net (MM+OtherRept)",
+          "Commercials Net (PM+Swap)",
+          "Producer/Merchant Net", "Swap Dealers Net", "Managed Money Net", "Other Reportables Net", "Non-Reportable Net",
+        ],
         textStyle: { color: "#787b86", fontFamily: "Inter, system-ui", fontSize: 10 },
         selectedMode: true,
         top: 0, right: 0, itemWidth: 14, itemHeight: 8,
@@ -42,6 +68,8 @@ export default function CommodityCombinedNetChart({ data, start }: { data: CotRo
         formatter: (params: any[]) => {
           let html = `<div style="font-weight:600;margin-bottom:4px">${params[0]?.axisValue}</div>`;
           const colorMap: Record<string, string> = {
+            "Non-Commercials Net (MM+OtherRept)": AGG_COLORS.nonCommercials,
+            "Commercials Net (PM+Swap)":          AGG_COLORS.commercials,
             "Producer/Merchant Net": CHART_COLORS.prodMerc.net,
             "Swap Dealers Net":      CHART_COLORS.swap.net,
             "Managed Money Net":     CHART_COLORS.mMoney.net,
@@ -72,15 +100,27 @@ export default function CommodityCombinedNetChart({ data, start }: { data: CotRo
         { type: "inside", start: dzStart, end: 100 },
       ],
       series: [
+        // — Aggregate (classic CFTC equivalent) lines — prominent with thicker width + symbol on hover
         {
-          name: "Producer/Merchant Net", type: "line", data: prodMercNet, smooth: 0.3, symbol: "none",
-          lineStyle: { color: CHART_COLORS.prodMerc.net, width: 2 },
+          name: "Non-Commercials Net (MM+OtherRept)", type: "line", data: nonCommercialsNet, smooth: 0.3,
+          symbol: "diamond", symbolSize: 6, showSymbol: false,
+          lineStyle: { color: AGG_COLORS.nonCommercials, width: 3, type: "solid" },
+        },
+        {
+          name: "Commercials Net (PM+Swap)", type: "line", data: commercialsNet, smooth: 0.3,
+          symbol: "circle", symbolSize: 6, showSymbol: false,
+          lineStyle: { color: AGG_COLORS.commercials, width: 3, type: "solid" },
           markLine: {
             silent: true, symbol: "none",
             data: [{ yAxis: 0 }],
             lineStyle: { color: "#2a2e39", type: "dashed", width: 1 },
             label: { show: false },
           },
+        },
+        // — Individual actor lines —
+        {
+          name: "Producer/Merchant Net", type: "line", data: prodMercNet, smooth: 0.3, symbol: "none",
+          lineStyle: { color: CHART_COLORS.prodMerc.net, width: 2 },
         },
         { name: "Swap Dealers Net",       type: "line", data: swapNet,      smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.swap.net,      width: 2 } },
         { name: "Managed Money Net",      type: "line", data: mMoneyNet,    smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.mMoney.net,    width: 2 } },

@@ -6,7 +6,8 @@ interface Props {
 
 const COMMODITY_ROWS = [
   { legacy: "Commercials", disaggregated: "Producer/Merchant + Swap Dealers", description: "Hedgers institucionales" },
-  { legacy: "Non-Commercial / Funds", disaggregated: "Managed Money", description: "Fondos especulativos" },
+  { legacy: "Non-Commercials / Funds", disaggregated: "Managed Money + Other Reportables", description: "Fondos especulativos y otros" },
+  { legacy: "Non-Reportable", disaggregated: "Non-Reportable", description: "Participantes bajo umbral" },
 ];
 
 const FINANCIAL_ROWS = [
@@ -29,7 +30,7 @@ export default function LegacyEquivalencePanel({ type }: Props) {
         <table className="w-full text-xs font-mono">
           <thead>
             <tr className="border-b border-slate-800">
-              <th className="text-left pb-2 pr-6 text-slate-500 font-normal whitespace-nowrap">Término Legacy</th>
+              <th className="text-left pb-2 pr-6 text-slate-500 font-normal whitespace-nowrap">Término Legacy (Classic)</th>
               <th className="text-left pb-2 pr-6 text-slate-500 font-normal whitespace-nowrap">Grupo Disaggregated</th>
               <th className="text-left pb-2 text-slate-500 font-normal whitespace-nowrap">Descripción</th>
             </tr>
@@ -47,7 +48,7 @@ export default function LegacyEquivalencePanel({ type }: Props) {
       </div>
       {type === "commodity" && (
         <p className="mt-3 text-[10px] font-mono text-slate-600 border-t border-slate-800 pt-2">
-          ⚠ Other Reportables no disponible en Commodities (formato Disaggregated). Solo disponible en Financials (formato TFF).
+          ℹ Las líneas agregadas &quot;Non-Commercials Net&quot; y &quot;Commercials Net&quot; en el gráfico combinado son equivalentes CFTC classic — disponibles desde 2017 (cuando se incorporaron columnas Other Reportables al formato Disaggregated).
         </p>
       )}
     </div>
