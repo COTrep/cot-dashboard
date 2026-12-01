@@ -2,7 +2,7 @@
 import ReactECharts from "echarts-for-react";
 import type { CotRow } from "../../lib/types";
 import { formatDate } from "../../utils/format";
-import { CHART_COLORS, CHART_TOOLTIP_STYLE, CHART_AXIS_LABEL } from "../../lib/chartTheme";
+import { CHART_TOOLTIP_STYLE, CHART_AXIS_LABEL } from "../../lib/chartTheme";
 
 const fmt = (v: number) => {
   const a = Math.abs(v), s = v < 0 ? "-" : "";
@@ -32,9 +32,10 @@ export default function CommodityCombinedNetChart({ data, start }: { data: CotRo
       backgroundColor: "transparent",
       legend: {
         data: ["Producer/Merchant Net", "Swap Dealers Net", "Managed Money Net", "Other Reportables Net", "Non-Reportable Net"],
-        textStyle: { color: "#787b86", fontFamily: "Inter, system-ui", fontSize: 10 },
+        textStyle: { color: "#ffffff", fontFamily: "Inter, system-ui", fontSize: 10 },
         selectedMode: true,
         top: 0, right: 0, itemWidth: 14, itemHeight: 8,
+        itemGap: 12,
       },
       tooltip: {
         trigger: "axis",
@@ -42,15 +43,15 @@ export default function CommodityCombinedNetChart({ data, start }: { data: CotRo
         formatter: (params: any[]) => {
           let html = `<div style="font-weight:600;margin-bottom:4px">${params[0]?.axisValue}</div>`;
           const colorMap: Record<string, string> = {
-            "Producer/Merchant Net": CHART_COLORS.prodMerc.net,
-            "Swap Dealers Net":      CHART_COLORS.swap.net,
-            "Managed Money Net":     CHART_COLORS.mMoney.net,
-            "Other Reportables Net": CHART_COLORS.otherRept.net,
-            "Non-Reportable Net":    CHART_COLORS.nonRept.net,
+            "Producer/Merchant Net": "#3b82f6",
+            "Swap Dealers Net":      "#60a5fa",
+            "Managed Money Net":     "#22c55e",
+            "Other Reportables Net": "#4ade80",
+            "Non-Reportable Net":    "#ef4444",
           };
           for (const p of params) {
             if (p.value == null) continue;
-            html += `<div style="display:flex;justify-content:space-between;gap:20px"><span style="color:#787b86">${p.seriesName}</span><span style="color:${colorMap[p.seriesName]};font-weight:600">${fmt(p.value)}</span></div>`;
+            html += `<div style="display:flex;justify-content:space-between;gap:20px"><span style="color:#a0a0b0">${p.seriesName}</span><span style="color:${colorMap[p.seriesName]};font-weight:600">${fmt(p.value)}</span></div>`;
           }
           return html;
         },
@@ -59,12 +60,12 @@ export default function CommodityCombinedNetChart({ data, start }: { data: CotRo
       xAxis: {
         type: "category", data: dates,
         axisLine: { lineStyle: { color: "#2a2e39" } },
-        axisLabel: { ...CHART_AXIS_LABEL, rotate: 30, interval: "auto" },
+        axisLabel: { ...CHART_AXIS_LABEL, color: "#ffffff", rotate: 30, interval: "auto" },
         splitLine: { show: false },
       },
       yAxis: {
         type: "value", axisLine: { show: false }, axisTick: { show: false },
-        axisLabel: { ...CHART_AXIS_LABEL, formatter: fmt },
+        axisLabel: { ...CHART_AXIS_LABEL, color: "#ffffff", formatter: fmt },
         splitLine: { lineStyle: { color: "#2a2e39" } },
       },
       dataZoom: [
@@ -74,18 +75,18 @@ export default function CommodityCombinedNetChart({ data, start }: { data: CotRo
       series: [
         {
           name: "Producer/Merchant Net", type: "line", data: prodMercNet, smooth: 0.3, symbol: "none",
-          lineStyle: { color: CHART_COLORS.prodMerc.net, width: 2 },
+          lineStyle: { color: "#3b82f6", width: 2.5 },
           markLine: {
             silent: true, symbol: "none",
             data: [{ yAxis: 0 }],
-            lineStyle: { color: "#2a2e39", type: "dashed", width: 1 },
+            lineStyle: { color: "rgba(255,255,255,0.4)", type: "solid", width: 1 },
             label: { show: false },
           },
         },
-        { name: "Swap Dealers Net",       type: "line", data: swapNet,      smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.swap.net,      width: 2 } },
-        { name: "Managed Money Net",      type: "line", data: mMoneyNet,    smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.mMoney.net,    width: 2 } },
-        { name: "Other Reportables Net",  type: "line", data: otherReptNet, smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.otherRept.net, width: 2 } },
-        { name: "Non-Reportable Net",     type: "line", data: nonReptNet,   smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.nonRept.net,   width: 2 } },
+        { name: "Swap Dealers Net",       type: "line", data: swapNet,      smooth: 0.3, symbol: "none", lineStyle: { color: "#60a5fa", width: 2,   type: "dashed" } },
+        { name: "Managed Money Net",      type: "line", data: mMoneyNet,    smooth: 0.3, symbol: "none", lineStyle: { color: "#22c55e", width: 2.5 } },
+        { name: "Other Reportables Net",  type: "line", data: otherReptNet, smooth: 0.3, symbol: "none", lineStyle: { color: "#4ade80", width: 2,   type: "dashed" } },
+        { name: "Non-Reportable Net",     type: "line", data: nonReptNet,   smooth: 0.3, symbol: "none", lineStyle: { color: "#ef4444", width: 2 } },
       ],
     };
   }, [data, start]);
