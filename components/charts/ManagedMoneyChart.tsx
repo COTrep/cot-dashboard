@@ -20,7 +20,7 @@ export default function ManagedMoneyChart({ data, start, netOnly }: { data: CotR
       backgroundColor: "transparent",
       legend: {
         data: netOnly ? ["Net"] : ["Long", "Short", "Net"],
-        textStyle: { color: "#787b86", fontFamily: "Inter, system-ui", fontSize: 10 },
+        textStyle: { color: "#ffffff", fontFamily: "Inter, system-ui", fontSize: 10 },
         top: 0, right: 0, itemWidth: 14, itemHeight: 8,
       },
       tooltip: {
@@ -38,17 +38,17 @@ export default function ManagedMoneyChart({ data, start, netOnly }: { data: CotR
       grid: { left: 60, right: 20, top: 30, bottom: 85 },
       xAxis: {
         type: "category", data: dates,
-        axisLine: { lineStyle: { color: "#2a2e39" } },
-        axisLabel: { ...CHART_AXIS_LABEL, rotate: 30, interval: "auto" },
+        axisLine: { lineStyle: { color: "rgba(255,255,255,0.3)" } },
+        axisLabel: { ...CHART_AXIS_LABEL, color: "#ffffff", rotate: 30, interval: "auto" },
         splitLine: { show: false },
       },
       yAxis: {
         type: "value", axisLine: { show: false }, axisTick: { show: false },
-        axisLabel: { ...CHART_AXIS_LABEL, formatter: fmt },
-        splitLine: { lineStyle: { color: "#2a2e39" } },
+        axisLabel: { ...CHART_AXIS_LABEL, color: "#ffffff", formatter: fmt },
+        splitLine: { lineStyle: { color: "rgba(255,255,255,0.08)" } },
       },
       dataZoom: [
-        { type: "slider", start: dzStart, end: 100, height: 20, bottom: 8, borderColor: "#2a2e39", fillerColor: "rgba(41,98,255,0.12)", handleStyle: { color: "#2962ff", borderColor: "#2962ff" }, textStyle: { color: "#4a5060", fontSize: 9 }, showDetail: false },
+        { type: "slider", start: dzStart, end: 100, height: 20, bottom: 8, borderColor: "#2a2e39", fillerColor: "rgba(41,98,255,0.12)", handleStyle: { color: "#2962ff", borderColor: "#2962ff" }, textStyle: { color: "#ffffff", fontSize: 9 }, showDetail: false },
         { type: "inside", start: dzStart, end: 100 },
       ],
       series: [
