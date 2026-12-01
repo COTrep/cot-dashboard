@@ -28,9 +28,10 @@ export default function OpenInterestChart({ data, start }: Props & { start?: num
       xAxis: {
         type: "category",
         data: dates,
-        axisLine: { lineStyle: { color: "#2a2e39" } },
+        axisLine: { lineStyle: { color: "rgba(255,255,255,0.3)" } },
         axisLabel: {
           ...CHART_AXIS_LABEL,
+          color: "#ffffff",
           rotate: 30,
           interval: "auto",
         },
@@ -42,13 +43,14 @@ export default function OpenInterestChart({ data, start }: Props & { start?: num
         axisTick: { show: false },
         axisLabel: {
           ...CHART_AXIS_LABEL,
+          color: "#ffffff",
           formatter: (v: number) =>
             v >= 1_000_000 ? `${(v / 1_000_000).toFixed(1)}M` : v >= 1_000 ? `${(v / 1_000).toFixed(0)}K` : String(v),
         },
-        splitLine: { lineStyle: { color: "#2a2e39" } },
+        splitLine: { lineStyle: { color: "rgba(255,255,255,0.08)" } },
       },
       dataZoom: [
-        { type: "slider", start: dzStart, end: 100, height: 20, bottom: 8, borderColor: "#2a2e39", fillerColor: "rgba(41,98,255,0.12)", handleStyle: { color: "#2962ff", borderColor: "#2962ff" }, textStyle: { color: "#4a5060", fontSize: 9 }, showDetail: false },
+        { type: "slider", start: dzStart, end: 100, height: 20, bottom: 8, borderColor: "#2a2e39", fillerColor: "rgba(41,98,255,0.12)", handleStyle: { color: "#2962ff", borderColor: "#2962ff" }, textStyle: { color: "#ffffff", fontSize: 9 }, showDetail: false },
         { type: "inside", start: dzStart, end: 100 },
       ],
       series: [
