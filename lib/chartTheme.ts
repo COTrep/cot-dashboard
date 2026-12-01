@@ -1,10 +1,10 @@
 export const CHART_COLORS = {
-  prodMerc:  { long: "#2962ff", short: "#ef5350", net: "#26a69a" },
-  swap:      { long: "#ff6d00", short: "#ab47bc", net: "#ffd600" },
-  mMoney:    { long: "#00bcd4", short: "#ff4081", net: "#40c4ff" },
-  otherRept: { long: "#e040fb", short: "#ff7043", net: "#ce93d8" },
-  nonRept:   { long: "#ffeb3b", short: "#ec407a", net: "#80cbc4" },
-  oi:        "#787b86",
+  prodMerc:  { long: "#3b82f6", short: "#3b82f680", net: "#3b82f6" },
+  swap:      { long: "#60a5fa", short: "#60a5fa80", net: "#60a5fa" },
+  mMoney:    { long: "#22c55e", short: "#22c55e80", net: "#22c55e" },
+  otherRept: { long: "#4ade80", short: "#4ade8080", net: "#4ade80" },
+  nonRept:   { long: "#ef4444", short: "#ef444480", net: "#ef4444" },
+  oi:        "#94a3b8",
   zero:      "#2a2e39",
 } as const;
 
