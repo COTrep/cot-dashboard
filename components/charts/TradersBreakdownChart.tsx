@@ -34,10 +34,10 @@ export default function TradersBreakdownChart({ data, start }: { data: CotRow[];
         formatter: (params: any[]) => {
           let html = `<div style="font-weight:600;margin-bottom:4px">${params[0]?.axisValue}</div>`;
           const colors: Record<string, string> = {
-            "Prod/Merc": CHART_COLORS.prodMerc.net,
-            "Swap": CHART_COLORS.swap.net,
-            "Managed Money": CHART_COLORS.mMoney.net,
-            "Other Rept.": CHART_COLORS.otherRept.net,
+            "Prod/Merc": CHART_COLORS.prodMercNet,
+            "Swap": CHART_COLORS.swapNet,
+            "Managed Money": CHART_COLORS.mMoneyNet,
+            "Other Rept.": CHART_COLORS.otherReptNet,
             "Total": "#e2e8f0",
           };
           for (const p of params) {
@@ -66,10 +66,10 @@ export default function TradersBreakdownChart({ data, start }: { data: CotRow[];
         { type: "inside", start: dzStart, end: 100 },
       ],
       series: [
-        { name: "Prod/Merc",     type: "line", data: prodMerc,  smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.prodMerc.net,  width: 2 } },
-        { name: "Swap",          type: "line", data: swap,      smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.swap.net,      width: 2 } },
-        { name: "Managed Money", type: "line", data: mMoney,    smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.mMoney.net,    width: 2 } },
-        { name: "Other Rept.",   type: "line", data: otherRept, smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.otherRept.net, width: 2 } },
+        { name: "Prod/Merc",     type: "line", data: prodMerc,  smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.prodMercNet,  width: 2 } },
+        { name: "Swap",          type: "line", data: swap,      smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.swapNet,      width: 2 } },
+        { name: "Managed Money", type: "line", data: mMoney,    smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.mMoneyNet,    width: 2 } },
+        { name: "Other Rept.",   type: "line", data: otherRept, smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.otherReptNet, width: 2 } },
         { name: "Total",         type: "line", data: total,     smooth: 0.3, symbol: "none", lineStyle: { color: "#e2e8f0", width: 1, type: "dashed" } },
       ],
     };

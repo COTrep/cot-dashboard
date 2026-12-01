@@ -9,11 +9,11 @@ const fmt = (v: number) => {
 };
 
 const COLORS = {
-  dealer:    CHART_COLORS.swap.long,       // amber
-  assetMgr:  CHART_COLORS.prodMerc.long,  // cyan
-  levMoney:  CHART_COLORS.mMoney.long,    // violet
-  otherRept: CHART_COLORS.otherRept.long, // rose
-  nonrept:   CHART_COLORS.nonRept.long,   // green
+  dealer:    CHART_COLORS.swapNet,
+  assetMgr:  CHART_COLORS.prodMercNet,
+  levMoney:  CHART_COLORS.mMoneyNet,
+  otherRept: CHART_COLORS.otherReptNet,
+  nonrept:   CHART_COLORS.nonReptNet,
 };
 
 const SERIES_NAMES = ["Dealer Net", "Asset Manager Net", "Leveraged Funds Net", "Other Reportables Net", "Nonreportable Net"] as const;

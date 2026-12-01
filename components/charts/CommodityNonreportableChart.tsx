@@ -34,7 +34,7 @@ export default function CommodityNonreportableChart({ data, start, netOnly }: { 
           let html = `<div style="font-weight:600;margin-bottom:4px">${params[0]?.axisValue}</div>`;
           for (const p of params) {
             if (p.value == null) continue;
-            const c = p.seriesName === "Long" ? CHART_COLORS.nonRept.long : p.seriesName === "Short" ? CHART_COLORS.nonRept.short : CHART_COLORS.nonRept.net;
+            const c = p.seriesName === "Long" ? CHART_COLORS.long : p.seriesName === "Short" ? CHART_COLORS.short : CHART_COLORS.net;
             html += `<div style="display:flex;justify-content:space-between;gap:20px"><span style="color:#787b86">${p.seriesName}</span><span style="color:${c};font-weight:600">${fmt(p.value)}</span></div>`;
           }
           return html;
@@ -60,14 +60,14 @@ export default function CommodityNonreportableChart({ data, start, netOnly }: { 
         ...(!netOnly ? [
           {
             name: "Long", type: "line", data: longs, smooth: 0.3, symbol: "none",
-            lineStyle: { color: CHART_COLORS.nonRept.long, width: 2 },
+            lineStyle: { color: CHART_COLORS.long, width: 2 },
             markLine: { silent: true, symbol: "none", data: [{ yAxis: 0 }], lineStyle: { color: "#2a2e39", type: "dashed", width: 1 }, label: { show: false } },
           },
-          { name: "Short", type: "line", data: shorts, smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.nonRept.short, width: 2 } },
+          { name: "Short", type: "line", data: shorts, smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.short, width: 2 } },
         ] : []),
         netOnly
-          ? { name: "Net", type: "line", data: nets, smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.nonRept.net, width: 2.5 } }
-          : { name: "Net", type: "bar", data: nets, barMaxWidth: 6, itemStyle: { color: CHART_COLORS.nonRept.net, opacity: 0.7 } },
+          ? { name: "Net", type: "line", data: nets, smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.net, width: 2.5 } }
+          : { name: "Net", type: "bar", data: nets, barMaxWidth: 6, itemStyle: { color: CHART_COLORS.net, opacity: 0.7 } },
       ],
     };
   }, [data, start, netOnly]);

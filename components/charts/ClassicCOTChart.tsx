@@ -18,9 +18,9 @@ function formatDate(raw: string): string {
 }
 
 const COLORS = {
-  commercial:    CHART_COLORS.commercial,
-  nonCommercial: CHART_COLORS.mMoney.net,
-  nonReportable: CHART_COLORS.nonRept.net,
+  commercial:    CHART_COLORS.commercialsNet,
+  nonCommercial: CHART_COLORS.nonCommercialsNet,
+  nonReportable: CHART_COLORS.nonReptNet,
   zero:          CHART_COLORS.zero,
 };
 
@@ -49,7 +49,7 @@ export default function ClassicCOTChart({ data }: { data: CotRow[] }) {
         r.swap_positions_long_all != null && r.swap_positions_short_all != null
           ? r.swap_positions_long_all - r.swap_positions_short_all
           : null;
-      commercialNet.push(pmNet != null && swapNet != null ? pmNet + swapNet : null);
+      commercialNet.push(pmNet != null ? pmNet + (swapNet ?? 0) : null);
 
       // Non-Commercial Net = Managed Money net + Other Reportables net
       const mmNet =
@@ -60,7 +60,7 @@ export default function ClassicCOTChart({ data }: { data: CotRow[] }) {
         r.other_rept_positions_long_all != null && r.other_rept_positions_short_all != null
           ? r.other_rept_positions_long_all - r.other_rept_positions_short_all
           : null;
-      nonCommercialNet.push(mmNet != null && orNet != null ? mmNet + orNet : null);
+      nonCommercialNet.push(mmNet != null ? mmNet + (orNet ?? 0) : null);
 
       // Non-Reportable Net
       const nrNet =

@@ -10,8 +10,8 @@ const fmt = (v: number) => {
 };
 
 const AGG_COLORS = {
-  nonCommercials: CHART_COLORS.nonCommercials,
-  commercials:    CHART_COLORS.commercial,
+  nonCommercials: CHART_COLORS.nonCommercialsNet,
+  commercials:    CHART_COLORS.commercialsNet,
 };
 
 /** 7 net lines: 5 individual actors + 2 CFTC classic aggregates (Non-Commercials, Commercials). */
@@ -71,11 +71,11 @@ export default function CommodityCombinedNetChart({ data, start }: { data: CotRo
           const colorMap: Record<string, string> = {
             "Non-Commercials Net (MM+OtherRept)": AGG_COLORS.nonCommercials,
             "Commercials Net (PM+Swap)":          AGG_COLORS.commercials,
-            "Producer/Merchant Net": CHART_COLORS.prodMerc.net,
-            "Swap Dealers Net":      CHART_COLORS.swap.net,
-            "Managed Money Net":     CHART_COLORS.mMoney.net,
-            "Other Reportables Net": CHART_COLORS.otherRept.net,
-            "Non-Reportable Net":    CHART_COLORS.nonRept.net,
+            "Producer/Merchant Net": CHART_COLORS.prodMercNet,
+            "Swap Dealers Net":      CHART_COLORS.swapNet,
+            "Managed Money Net":     CHART_COLORS.mMoneyNet,
+            "Other Reportables Net": CHART_COLORS.otherReptNet,
+            "Non-Reportable Net":    CHART_COLORS.nonReptNet,
           };
           for (const p of params) {
             if (p.value == null) continue;
@@ -121,12 +121,12 @@ export default function CommodityCombinedNetChart({ data, start }: { data: CotRo
         // — Individual actor lines —
         {
           name: "Producer/Merchant Net", type: "line", data: prodMercNet, smooth: 0.3, symbol: "none",
-          lineStyle: { color: CHART_COLORS.prodMerc.net, width: 2 },
+          lineStyle: { color: CHART_COLORS.prodMercNet, width: 2 },
         },
-        { name: "Swap Dealers Net",       type: "line", data: swapNet,      smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.swap.net,      width: 2,   type: "dashed" } },
-        { name: "Managed Money Net",      type: "line", data: mMoneyNet,    smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.mMoney.net,    width: 2.5 } },
-        { name: "Other Reportables Net",  type: "line", data: otherReptNet, smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.otherRept.net, width: 2,   type: "dashed" } },
-        { name: "Non-Reportable Net",     type: "line", data: nonReptNet,   smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.nonRept.net,   width: 2 } },
+        { name: "Swap Dealers Net",       type: "line", data: swapNet,      smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.swapNet,      width: 2,   type: "dashed" } },
+        { name: "Managed Money Net",      type: "line", data: mMoneyNet,    smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.mMoneyNet,    width: 2.5 } },
+        { name: "Other Reportables Net",  type: "line", data: otherReptNet, smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.otherReptNet, width: 2,   type: "dashed" } },
+        { name: "Non-Reportable Net",     type: "line", data: nonReptNet,   smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.nonReptNet,   width: 2 } },
       ],
     };
   }, [data, start]);
