@@ -38,7 +38,7 @@ export default function TradersBreakdownChart({ data, start }: { data: CotRow[];
             "Swap": CHART_COLORS.swap.net,
             "Managed Money": CHART_COLORS.mMoney.net,
             "Other Rept.": CHART_COLORS.otherRept.net,
-            "Total": CHART_COLORS.oi,
+            "Total": "#e2e8f0",
           };
           for (const p of params) {
             if (p.value == null) continue;
@@ -70,7 +70,7 @@ export default function TradersBreakdownChart({ data, start }: { data: CotRow[];
         { name: "Swap",          type: "line", data: swap,      smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.swap.net,      width: 2 } },
         { name: "Managed Money", type: "line", data: mMoney,    smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.mMoney.net,    width: 2 } },
         { name: "Other Rept.",   type: "line", data: otherRept, smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.otherRept.net, width: 2 } },
-        { name: "Total",         type: "line", data: total,     smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.oi, width: 1, type: "dashed" } },
+        { name: "Total",         type: "line", data: total,     smooth: 0.3, symbol: "none", lineStyle: { color: "#e2e8f0", width: 1, type: "dashed" } },
       ],
     };
   }, [data, start]);

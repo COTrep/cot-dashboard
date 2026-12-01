@@ -10,8 +10,8 @@ const fmt = (v: number) => {
 };
 
 const AGG_COLORS = {
-  nonCommercials: "#16a34a",
-  commercials:    "#1d4ed8",
+  nonCommercials: "#f97316",
+  commercials:    "#2563eb",
 };
 
 /** 7 net lines: 5 individual actors + 2 CFTC classic aggregates (Non-Commercials, Commercials). */

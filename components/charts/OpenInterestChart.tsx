@@ -66,8 +66,8 @@ export default function OpenInterestChart({ data, start }: Props & { start?: num
               type: "linear",
               x: 0, y: 0, x2: 0, y2: 1,
               colorStops: [
-                { offset: 0, color: "rgba(71,85,105,0.3)" },
-                { offset: 1, color: "rgba(71,85,105,0.01)" },
+                { offset: 0, color: "rgba(56,189,248,0.3)" },
+                { offset: 1, color: "rgba(56,189,248,0.01)" },
               ],
             },
           },

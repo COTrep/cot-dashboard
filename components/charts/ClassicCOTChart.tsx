@@ -18,7 +18,7 @@ function formatDate(raw: string): string {
 }
 
 const COLORS = {
-  commercial:    "#3b82f6",
+  commercial:    "#2563eb",
   nonCommercial: "#22c55e",
   nonReportable: "#ef4444",
   zero:          "#2a2e39",

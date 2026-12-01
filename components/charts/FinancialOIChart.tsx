@@ -42,7 +42,7 @@ export default function FinancialOIChart({ data, start }: { data: CotFinancialsR
         lineStyle: { color: CHART_COLORS.oi, width: 2 },
         areaStyle: {
           color: { type: "linear", x: 0, y: 0, x2: 0, y2: 1,
-            colorStops: [{ offset: 0, color: "rgba(71,85,105,0.3)" }, { offset: 1, color: "rgba(71,85,105,0.01)" }] },
+            colorStops: [{ offset: 0, color: "rgba(56,189,248,0.3)" }, { offset: 1, color: "rgba(56,189,248,0.01)" }] },
         },
       }],
     };
