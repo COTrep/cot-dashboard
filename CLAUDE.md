@@ -91,6 +91,8 @@ GitHub integration is connected but does **not** auto-deploy — all deployments
 
 ### Deploying — corrected workflow
 
+**Production URL: https://cot-dashboard-two.vercel.app** — this is the canonical URL for all deployments.
+
 GitHub push **does** trigger Vercel auto-deploy, but the trigger can take several minutes. If the change needs to be live immediately, run:
 
 ```bash
