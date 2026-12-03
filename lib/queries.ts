@@ -19,7 +19,7 @@ export async function fetchCommodityList(): Promise<string[]> {
   return unique;
 }
 
-/** Fetch all rows for a specific commodity — uses RPC to bypass PostgREST row cap */
+/** Fetch all rows for a specific commodity — uses RPC returning json scalar to bypass PostgREST max_rows */
 export async function fetchCommodityData(
   commodity: string,
   dateFrom?: string,
@@ -32,7 +32,17 @@ export async function fetchCommodityData(
   });
 
   if (error) throw new Error(error.message);
-  return ((data ?? []) as CotRow[]).reverse();
+  // RPC returns json scalar. PostgREST may return array directly or wrap: [{get_commodity_history: [...]}]
+  let rows: CotRow[] = [];
+  if (Array.isArray(data)) {
+    const first = data[0] as Record<string, unknown> | undefined;
+    if (first && "get_commodity_history" in first && Array.isArray(first.get_commodity_history)) {
+      rows = first.get_commodity_history as CotRow[];
+    } else {
+      rows = data as CotRow[];
+    }
+  }
+  return rows.reverse();
 }
 
 /** Fetch latest row per commodity — uses RPC (DISTINCT ON) to bypass PostgREST row cap */
@@ -75,7 +85,7 @@ export async function fetchFinancialSummaries(): Promise<FinancialSummary[]> {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** Fetch all rows for a financial instrument — uses RPC to bypass PostgREST row cap */
+/** Fetch all rows for a financial instrument — uses RPC returning json scalar to bypass PostgREST max_rows */
 export async function fetchFinancialData(
   market: string,
   dateFrom?: string,
@@ -88,5 +98,15 @@ export async function fetchFinancialData(
   });
 
   if (error) throw new Error(error.message);
-  return ((data ?? []) as CotFinancialsRow[]).reverse();
+  // RPC returns json scalar. PostgREST may return array directly or wrap: [{get_financial_history: [...]}]
+  let rows: CotFinancialsRow[] = [];
+  if (Array.isArray(data)) {
+    const first = data[0] as Record<string, unknown> | undefined;
+    if (first && "get_financial_history" in first && Array.isArray(first.get_financial_history)) {
+      rows = first.get_financial_history as CotFinancialsRow[];
+    } else {
+      rows = data as CotFinancialsRow[];
+    }
+  }
+  return rows.reverse();
 }
