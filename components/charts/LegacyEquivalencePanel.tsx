@@ -47,12 +47,14 @@ export default function LegacyEquivalencePanel({ type }: Props) {
         </table>
       </div>
       {type === "commodity" && (
-        <p className="mt-3 text-[10px] font-mono text-slate-600 border-t border-slate-800 pt-2">
-          ℹ Las líneas agregadas &quot;Non-Commercials Net&quot; y &quot;Commercials Net&quot; en el gráfico combinado son equivalentes CFTC classic — disponibles desde 2017 (cuando se incorporaron columnas Other Reportables al formato Disaggregated).
-        </p>
-        <p className="mt-1 text-[10px] font-mono text-slate-600">
-          ⚠ Datos pre-2006: el CFTC publicó el formato Disaggregated recién en 2006. Los datos anteriores usan mapeo Legacy → columnas Disaggregated (Non-Commercial → Managed Money, Commercial → Producer/Merchant). Swap Dealers es NULL antes de 2006.
-        </p>
+        <>
+          <p className="mt-3 text-[10px] font-mono text-slate-600 border-t border-slate-800 pt-2">
+            ℹ Las líneas agregadas &quot;Non-Commercials Net&quot; y &quot;Commercials Net&quot; en el gráfico combinado son equivalentes CFTC classic — disponibles desde 2017 (cuando se incorporaron columnas Other Reportables al formato Disaggregated).
+          </p>
+          <p className="mt-1 text-[10px] font-mono text-slate-600">
+            ⚠ Datos pre-2006: el CFTC publicó el formato Disaggregated recién en 2006. Los datos anteriores usan mapeo Legacy → columnas Disaggregated (Non-Commercial → Managed Money, Commercial → Producer/Merchant). Swap Dealers es NULL antes de 2006.
+          </p>
+        </>
       )}
     </div>
   );
