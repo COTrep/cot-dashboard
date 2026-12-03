@@ -11,9 +11,13 @@ const fmt = (v: number) => {
 export default function DealerChart({ data, start, netOnly }: { data: CotFinancialsRow[]; start?: number; netOnly?: boolean }) {
   const option = useMemo(() => {
     const dates  = data.map((r) => r.as_of_date_in_form_yyyymmdd);
-    const longs  = data.map((r) => r.dealer_positions_long_all);
-    const shorts = data.map((r) => r.dealer_positions_short_all);
-    const nets   = data.map((r) => r.dealer_positions_long_all - r.dealer_positions_short_all);
+    const longs  = data.map((r) => r.dealer_positions_long_all ?? null);
+    const shorts = data.map((r) => r.dealer_positions_short_all ?? null);
+    const nets   = data.map((r) =>
+      r.dealer_positions_long_all != null && r.dealer_positions_short_all != null
+        ? r.dealer_positions_long_all - r.dealer_positions_short_all
+        : null
+    );
     const dzStart = start ?? (data.length > 0 ? Math.max(0, Math.round((1 - Math.min(156, data.length) / data.length) * 100)) : 0);
     return {
       backgroundColor: "transparent",
@@ -28,6 +32,7 @@ export default function DealerChart({ data, start, netOnly }: { data: CotFinanci
         formatter: (params: any[]) => {
           let html = `<div style="font-weight:600;margin-bottom:4px">${params[0]?.axisValue}</div>`;
           for (const p of params) {
+            if (p.value == null) continue;
             const c = p.seriesName === "Long" ? CHART_COLORS.long : p.seriesName === "Short" ? CHART_COLORS.short : CHART_COLORS.net;
             html += `<div style="display:flex;justify-content:space-between;gap:20px"><span style="color:#787b86">${p.seriesName}</span><span style="color:${c};font-weight:600">${fmt(p.value)}</span></div>`;
           }

@@ -29,11 +29,21 @@ const COLOR_MAP: Record<string, string> = {
 export default function FinancialCombinedNetChart({ data, start }: { data: CotFinancialsRow[]; start?: number }) {
   const option = useMemo(() => {
     const dates        = data.map((r) => r.as_of_date_in_form_yyyymmdd);
-    const dealerNet    = data.map((r) => r.dealer_positions_long_all - r.dealer_positions_short_all);
-    const assetMgrNet  = data.map((r) => r.asset_mgr_positions_long_all - r.asset_mgr_positions_short_all);
-    const levMoneyNet  = data.map((r) => r.lev_money_positions_long_all - r.lev_money_positions_short_all);
-    const otherReptNet = data.map((r) => r.other_rept_positions_long_all - r.other_rept_positions_short_all);
-    const nonreptNet   = data.map((r) => r.nonrept_positions_long_all - r.nonrept_positions_short_all);
+    const dealerNet    = data.map((r) =>
+      r.dealer_positions_long_all != null && r.dealer_positions_short_all != null
+        ? r.dealer_positions_long_all - r.dealer_positions_short_all : null);
+    const assetMgrNet  = data.map((r) =>
+      r.asset_mgr_positions_long_all != null && r.asset_mgr_positions_short_all != null
+        ? r.asset_mgr_positions_long_all - r.asset_mgr_positions_short_all : null);
+    const levMoneyNet  = data.map((r) =>
+      r.lev_money_positions_long_all != null && r.lev_money_positions_short_all != null
+        ? r.lev_money_positions_long_all - r.lev_money_positions_short_all : null);
+    const otherReptNet = data.map((r) =>
+      r.other_rept_positions_long_all != null && r.other_rept_positions_short_all != null
+        ? r.other_rept_positions_long_all - r.other_rept_positions_short_all : null);
+    const nonreptNet   = data.map((r) =>
+      r.nonrept_positions_long_all != null && r.nonrept_positions_short_all != null
+        ? r.nonrept_positions_long_all - r.nonrept_positions_short_all : null);
     const dzStart = start ?? (data.length > 0 ? Math.max(0, Math.round((1 - Math.min(156, data.length) / data.length) * 100)) : 0);
 
     return {
@@ -50,6 +60,7 @@ export default function FinancialCombinedNetChart({ data, start }: { data: CotFi
         formatter: (params: any[]) => {
           let html = `<div style="font-weight:600;margin-bottom:4px">${params[0]?.axisValue}</div>`;
           for (const p of params) {
+            if (p.value == null) continue;
             html += `<div style="display:flex;justify-content:space-between;gap:20px"><span style="color:#787b86">${p.seriesName}</span><span style="color:${COLOR_MAP[p.seriesName]};font-weight:600">${fmt(p.value)}</span></div>`;
           }
           return html;

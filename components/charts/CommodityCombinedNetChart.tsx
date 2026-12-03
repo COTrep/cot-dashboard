@@ -18,9 +18,15 @@ const AGG_COLORS = {
 export default function CommodityCombinedNetChart({ data, start }: { data: CotRow[]; start?: number }) {
   const option = useMemo(() => {
     const dates        = data.map((r) => formatDate(r.as_of_date_in_form_yyyymmdd));
-    const prodMercNet  = data.map((r) => r.prod_merc_positions_long_all - r.prod_merc_positions_short_all);
-    const swapNet      = data.map((r) => r.swap_positions_long_all - r.swap_positions_short_all);
-    const mMoneyNet    = data.map((r) => r.m_money_positions_long_all - r.m_money_positions_short_all);
+    const prodMercNet  = data.map((r) =>
+      r.prod_merc_positions_long_all != null && r.prod_merc_positions_short_all != null
+        ? r.prod_merc_positions_long_all - r.prod_merc_positions_short_all : null);
+    const swapNet      = data.map((r) =>
+      r.swap_positions_long_all != null && r.swap_positions_short_all != null
+        ? r.swap_positions_long_all - r.swap_positions_short_all : null);
+    const mMoneyNet    = data.map((r) =>
+      r.m_money_positions_long_all != null && r.m_money_positions_short_all != null
+        ? r.m_money_positions_long_all - r.m_money_positions_short_all : null);
     const otherReptNet = data.map((r) =>
       r.other_rept_positions_long_all != null && r.other_rept_positions_short_all != null
         ? r.other_rept_positions_long_all - r.other_rept_positions_short_all
@@ -36,17 +42,20 @@ export default function CommodityCombinedNetChart({ data, start }: { data: CotRo
     // Non-Commercials (classic) = Managed Money + Other Reportables (disaggregated)
     // null pre-2017 when Other Reportables data is absent
     const nonCommercialsNet = data.map((r) => {
-      const mm = r.m_money_positions_long_all - r.m_money_positions_short_all;
+      const mm = r.m_money_positions_long_all != null && r.m_money_positions_short_all != null
+        ? r.m_money_positions_long_all - r.m_money_positions_short_all : null;
       const or = r.other_rept_positions_long_all != null && r.other_rept_positions_short_all != null
-        ? r.other_rept_positions_long_all - r.other_rept_positions_short_all
-        : null;
-      return or != null ? mm + or : null;
+        ? r.other_rept_positions_long_all - r.other_rept_positions_short_all : null;
+      return mm != null && or != null ? mm + or : null;
     });
     // Commercials (classic) = Producer/Merchant + Swap Dealers (disaggregated)
-    const commercialsNet = data.map((r) =>
-      (r.prod_merc_positions_long_all - r.prod_merc_positions_short_all) +
-      (r.swap_positions_long_all       - r.swap_positions_short_all)
-    );
+    const commercialsNet = data.map((r) => {
+      const pm = r.prod_merc_positions_long_all != null && r.prod_merc_positions_short_all != null
+        ? r.prod_merc_positions_long_all - r.prod_merc_positions_short_all : null;
+      const sw = r.swap_positions_long_all != null && r.swap_positions_short_all != null
+        ? r.swap_positions_long_all - r.swap_positions_short_all : null;
+      return pm != null && sw != null ? pm + sw : null;
+    });
 
     const dzStart = start ?? (data.length > 0 ? Math.max(0, Math.round((1 - Math.min(156, data.length) / data.length) * 100)) : 0);
 
