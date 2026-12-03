@@ -76,7 +76,7 @@ export default function ClassicCOTChart({ data }: { data: CotRow[] }) {
       backgroundColor: "transparent",
       legend: {
         data: ["Commercial Net", "Non-Commercial Net", "Non-Reportable Net"],
-        textStyle: { color: "#787b86", fontFamily: "Inter, system-ui", fontSize: 10 },
+        textStyle: { color: "#ffffff", fontFamily: "Inter, system-ui", fontSize: 10 },
         selectedMode: true,
         top: 0,
         right: 0,
