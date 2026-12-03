@@ -70,10 +70,7 @@ export default function ClassicCOTChart({ data }: { data: CotRow[] }) {
       nonReportableNet.push(nrNet);
     }
 
-    const dzStart =
-      data.length > 0
-        ? Math.max(0, Math.round((1 - Math.min(156, data.length) / data.length) * 100))
-        : 0;
+    const dzStart = 0;
 
     return {
       backgroundColor: "transparent",
