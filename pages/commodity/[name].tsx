@@ -83,6 +83,7 @@ const CommodityPage: NextPage<Props> = ({ commodityName }) => {
 
   const latest = data[data.length - 1];
   const dataLength = data.length;
+  const disaggregatedData = data.filter(r => r.as_of_date_in_form_yyyymmdd >= "20060101");
 
   return (
     <>
@@ -138,9 +139,6 @@ const CommodityPage: NextPage<Props> = ({ commodityName }) => {
                 <StatBadge label="MM Short" value={latest.m_money_positions_short_all} color="text-amber-400" />
               </div>
 
-              {/* Equivalence panel — always visible */}
-              <LegacyEquivalencePanel type="commodity" />
-
               {/* View mode toggle */}
               <div className="flex items-center gap-2 mb-5">
                 <span className="text-xs text-slate-500 font-mono uppercase tracking-wider mr-1">Vista:</span>
@@ -152,7 +150,7 @@ const CommodityPage: NextPage<Props> = ({ commodityName }) => {
                       : "bg-transparent border-surface-700 text-slate-400 hover:border-brand-500 hover:text-slate-200"
                   }`}
                 >
-                  DESAGREGADO
+                  Disaggregated COT
                 </button>
                 <button
                   onClick={() => setViewMode("classic")}
@@ -162,7 +160,7 @@ const CommodityPage: NextPage<Props> = ({ commodityName }) => {
                       : "bg-transparent border-surface-700 text-slate-400 hover:border-brand-500 hover:text-slate-200"
                   }`}
                 >
-                  CLÁSICO
+                  Legacy COT
                 </button>
               </div>
 
@@ -170,55 +168,58 @@ const CommodityPage: NextPage<Props> = ({ commodityName }) => {
               <div className="space-y-5">
                 {viewMode === "disaggregated" ? (
                   <>
-                    <ChartCard title="Producer/Merchant (Commercials)" subtitle="Long, Short y Neto — hedgers institucionales" showNetToggle dataLength={dataLength}>
+                    <ChartCard title="Producer/Merchant (Commercials)" subtitle="Long, Short y Neto — hedgers institucionales · desde 2006 (formato Disaggregated)" showNetToggle dataLength={disaggregatedData.length}>
                       {({ dzStart, netOnly }) => (
-                        <ProducerMerchantChart key={filterVersion} data={data} start={dzStart} netOnly={netOnly} />
+                        <ProducerMerchantChart key={filterVersion} data={disaggregatedData} start={dzStart} netOnly={netOnly} />
                       )}
                     </ChartCard>
 
-                    <ChartCard title="Swap Dealers (parte de Commercials)" subtitle="Long, Short y Neto — intermediarios de swap" showNetToggle dataLength={dataLength}>
+                    <ChartCard title="Swap Dealers (parte de Commercials)" subtitle="Long, Short y Neto — intermediarios de swap · desde 2006" showNetToggle dataLength={disaggregatedData.length}>
                       {({ dzStart, netOnly }) => (
-                        <SwapDealersChart key={filterVersion} data={data} start={dzStart} netOnly={netOnly} />
+                        <SwapDealersChart key={filterVersion} data={disaggregatedData} start={dzStart} netOnly={netOnly} />
                       )}
                     </ChartCard>
 
-                    <ChartCard title="Managed Money (Non-Commercial / Funds)" subtitle="Long, Short y Neto — fondos especulativos · Pre-2006: Non-Commercial (Legacy COT)" showNetToggle dataLength={dataLength}>
+                    <ChartCard title="Managed Money" subtitle="Long, Short y Neto — fondos especulativos · desde 2006 (formato Disaggregated)" showNetToggle dataLength={disaggregatedData.length}>
                       {({ dzStart, netOnly }) => (
-                        <ManagedMoneyChart key={filterVersion} data={data} start={dzStart} netOnly={netOnly} />
+                        <ManagedMoneyChart key={filterVersion} data={disaggregatedData} start={dzStart} netOnly={netOnly} />
                       )}
                     </ChartCard>
 
-                    <ChartCard title="Other Reportables" subtitle="Long, Short y Neto — otros reportables (no commercials, no MM)" showNetToggle dataLength={dataLength}>
+                    <ChartCard title="Other Reportables" subtitle="Long, Short y Neto — otros reportables (no commercials, no MM)" showNetToggle dataLength={disaggregatedData.length}>
                       {({ dzStart, netOnly }) => (
-                        <CommodityOtherReportablesChart key={filterVersion} data={data} start={dzStart} netOnly={netOnly} />
+                        <CommodityOtherReportablesChart key={filterVersion} data={disaggregatedData} start={dzStart} netOnly={netOnly} />
                       )}
                     </ChartCard>
 
-                    <ChartCard title="Non-Reportable" subtitle="Long, Short y Neto — posiciones no reportables (pequeños especuladores)" showNetToggle dataLength={dataLength}>
+                    <ChartCard title="Non-Reportable" subtitle="Long, Short y Neto — posiciones no reportables (pequeños especuladores)" showNetToggle dataLength={disaggregatedData.length}>
                       {({ dzStart, netOnly }) => (
-                        <CommodityNonreportableChart key={filterVersion} data={data} start={dzStart} netOnly={netOnly} />
+                        <CommodityNonreportableChart key={filterVersion} data={disaggregatedData} start={dzStart} netOnly={netOnly} />
                       )}
                     </ChartCard>
 
-                    <ChartCard title="Posiciones Netas Combinadas" subtitle="Neto de cada grupo superpuesto — click en leyenda para mostrar/ocultar" dataLength={dataLength}>
+                    <ChartCard title="Posiciones Netas Combinadas" subtitle="Neto de cada grupo superpuesto — click en leyenda para mostrar/ocultar" dataLength={disaggregatedData.length}>
                       {({ dzStart }) => (
-                        <CommodityCombinedNetChart key={filterVersion} data={data} start={dzStart} />
+                        <CommodityCombinedNetChart key={filterVersion} data={disaggregatedData} start={dzStart} />
+                      )}
+                    </ChartCard>
+
+                    <ChartCard title="Número de Traders por Categoría" subtitle="Participantes activos — máximo de long/short por grupo · desde 2006" dataLength={disaggregatedData.length}>
+                      {({ dzStart }) => (
+                        <TradersBreakdownChart key={filterVersion} data={disaggregatedData} start={dzStart} />
                       )}
                     </ChartCard>
                   </>
                 ) : (
-                  <ChartCard title="Posiciones Netas Clásicas (Formato Legado)" subtitle="Commercial · Non-Commercial · Non-Reportable — vista COT tradicional" dataLength={dataLength}>
-                    {() => (
-                      <ClassicCOTChart key={filterVersion} data={data} />
-                    )}
-                  </ChartCard>
+                  <>
+                    <ChartCard title="Posiciones Netas Clásicas (Formato Legado)" subtitle="Commercial · Non-Commercial · Non-Reportable — vista COT tradicional desde 1986" dataLength={dataLength}>
+                      {() => (
+                        <ClassicCOTChart key={filterVersion} data={data} />
+                      )}
+                    </ChartCard>
+                    <LegacyEquivalencePanel type="commodity" />
+                  </>
                 )}
-
-                <ChartCard title="Número de Traders por Categoría" subtitle="Participantes activos — máximo de long/short por grupo" dataLength={dataLength}>
-                  {({ dzStart }) => (
-                    <TradersBreakdownChart key={filterVersion} data={data} start={dzStart} />
-                  )}
-                </ChartCard>
 
                 <ChartCard title="Open Interest" subtitle="Total de contratos abiertos" dataLength={dataLength}>
                   {({ dzStart }) => (
