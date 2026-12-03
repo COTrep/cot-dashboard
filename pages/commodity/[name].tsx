@@ -182,7 +182,7 @@ const CommodityPage: NextPage<Props> = ({ commodityName }) => {
                       )}
                     </ChartCard>
 
-                    <ChartCard title="Managed Money (Non-Commercial / Funds)" subtitle="Long, Short y Neto — fondos especulativos" showNetToggle dataLength={dataLength}>
+                    <ChartCard title="Managed Money (Non-Commercial / Funds)" subtitle="Long, Short y Neto — fondos especulativos · Pre-2006: Non-Commercial (Legacy COT)" showNetToggle dataLength={dataLength}>
                       {({ dzStart, netOnly }) => (
                         <ManagedMoneyChart key={filterVersion} data={data} start={dzStart} netOnly={netOnly} />
                       )}
