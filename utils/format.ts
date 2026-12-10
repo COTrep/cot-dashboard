@@ -5,13 +5,14 @@ export function formatNumber(n: number): string {
   return n.toLocaleString();
 }
 
-/** Convert yyyymmdd string to a readable date */
+/** Convert date string to YYYY-MM-DD. Accepts both YYYYMMDD and YYYY-MM-DD. */
 export function formatDate(yyyymmdd: string): string {
-  if (!yyyymmdd || yyyymmdd.length !== 8) return yyyymmdd;
-  const y = yyyymmdd.slice(0, 4);
-  const m = yyyymmdd.slice(4, 6);
-  const d = yyyymmdd.slice(6, 8);
-  return `${y}-${m}-${d}`;
+  if (!yyyymmdd) return yyyymmdd;
+  if (yyyymmdd.length === 10 && yyyymmdd[4] === "-") return yyyymmdd; // already YYYY-MM-DD
+  if (yyyymmdd.length === 8) {
+    return `${yyyymmdd.slice(0, 4)}-${yyyymmdd.slice(4, 6)}-${yyyymmdd.slice(6, 8)}`;
+  }
+  return yyyymmdd;
 }
 
 /** Slugify a commodity name for use in URLs */

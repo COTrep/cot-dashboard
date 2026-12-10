@@ -83,7 +83,7 @@ const CommodityPage: NextPage<Props> = ({ commodityName }) => {
 
   const latest = data[data.length - 1];
   const dataLength = data.length;
-  const disaggregatedData = data.filter(r => r.as_of_date_in_form_yyyymmdd >= "20060101");
+  const disaggregatedData = data.filter(r => r.as_of_date_in_form_yyyymmdd >= "2006-01-01");
 
   return (
     <>
