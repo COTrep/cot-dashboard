@@ -1,7 +1,8 @@
 ﻿import React, { useMemo } from "react";
 import ReactECharts from "echarts-for-react";
 import type { CotFinancialsRow } from "../../lib/types";
-import { CHART_COLORS, CHART_TOOLTIP_STYLE, CHART_AXIS_LABEL } from "../../lib/chartTheme";
+import { ACTOR_COLORS, CHART_TOOLTIP_STYLE, CHART_AXIS_LABEL } from "../../lib/chartTheme";
+const C = ACTOR_COLORS.levFunds;
 
 const fmt = (v: number) => {
   const a = Math.abs(v), s = v < 0 ? "-" : "";
@@ -33,7 +34,7 @@ export default function LeveragedFundsChart({ data, start, netOnly }: { data: Co
           let html = `<div style="font-weight:600;margin-bottom:4px">${params[0]?.axisValue}</div>`;
           for (const p of params) {
             if (p.value == null) continue;
-            const c = p.seriesName === "Long" ? CHART_COLORS.long : p.seriesName === "Short" ? CHART_COLORS.short : CHART_COLORS.net;
+            const c = p.seriesName === "Long" ? C.long : p.seriesName === "Short" ? C.short : C.net;
             html += `<div style="display:flex;justify-content:space-between;gap:20px"><span style="color:#787b86">${p.seriesName}</span><span style="color:${c};font-weight:600">${fmt(p.value)}</span></div>`;
           }
           return html;
@@ -59,7 +60,7 @@ export default function LeveragedFundsChart({ data, start, netOnly }: { data: Co
         ...(!netOnly ? [
           {
             name: "Long", type: "line", data: longs, smooth: 0.3, symbol: "none",
-            lineStyle: { color: CHART_COLORS.long, width: 2 },
+            lineStyle: { color: C.long, width: 2 },
             markLine: {
               silent: true, symbol: "none",
               data: [{ yAxis: 0 }],
@@ -67,11 +68,11 @@ export default function LeveragedFundsChart({ data, start, netOnly }: { data: Co
               label: { show: false },
             },
           },
-          { name: "Short", type: "line", data: shorts, smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.short, width: 2 } },
+          { name: "Short", type: "line", data: shorts, smooth: 0.3, symbol: "none", lineStyle: { color: C.short, width: 2 } },
         ] : []),
         netOnly
-          ? { name: "Net", type: "line", data: nets, smooth: 0.3, symbol: "none", lineStyle: { color: CHART_COLORS.net, width: 2.5 } }
-          : { name: "Net", type: "bar", data: nets, barMaxWidth: 6, itemStyle: { color: CHART_COLORS.net, opacity: 0.7 } },
+          ? { name: "Net", type: "line", data: nets, smooth: 0.3, symbol: "none", lineStyle: { color: C.net, width: 2.5 } }
+          : { name: "Net", type: "bar", data: nets, barMaxWidth: 6, itemStyle: { color: C.net, opacity: 0.7 } },
       ],
     };
   }, [data, start, netOnly]);
